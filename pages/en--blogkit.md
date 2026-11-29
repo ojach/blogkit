@@ -40,6 +40,15 @@
   <h3>Download ZIP</h3>
   <p>Set up locally from the downloadable ZIP</p>
   <strong>Go to downloads →</strong>
-</a></div><p class="bk-bottom-note">Static HTML is generated, so you can choose where to host it. Custom domains are supported.</p></section>
+</a></div><p class="bk-bottom-note">
+  OJapp Blog Kit is free and open-source software licensed under the MIT License.
+  Free for both personal and commercial use.
+  Modification and redistribution are permitted under the terms of the license.
+  Hosting service fees and terms may apply separately.
+  <a href="https://github.com/ojach/blogkit-template/blob/main/LICENSE"
+     target="_blank" rel="noopener noreferrer">
+    MIT License ↗
+  </a>
+</p></section>
   <footer class="bk-lp-footer"><strong>OJapp Blog Kit</strong><span>Write freely. Own what you build.</span><a href="#top">Back to top ↑</a></footer>
 </div>

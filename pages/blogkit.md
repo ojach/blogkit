@@ -40,6 +40,16 @@
   <h3>Download ZIP</h3>
   <p>配布ZIPからローカルでセットアップする</p>
   <strong>ダウンロードはこちら →</strong>
-</a></div><p class="bk-bottom-note">静的HTMLを生成するため、公開先を自分で選べます。独自ドメインでの運営も可能です。</p></section>
+</a></div><p class="bk-bottom-note">
+  OJapp Blog Kitは無料で利用できる
+  MITライセンスのオープンソースソフトウェアです。
+  個人利用・商用利用ともに無料。
+  改変・再配布もライセンス条件に従って可能です。
+  ホスティングサービスの利用料金・条件は別途適用されます。
+  <a href="https://github.com/ojach/blogkit-template/blob/main/LICENSE"
+     target="_blank" rel="noopener noreferrer">
+    MIT License ↗
+  </a>
+</p></section>
   <footer class="bk-lp-footer"><strong>OJapp Blog Kit</strong><span>Write freely. Own what you build.</span><a href="#top">Back to top ↑</a></footer>
 </div>
