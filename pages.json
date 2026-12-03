@@ -4,6 +4,7 @@
     "description": "OJapp Blog Kitは、MarkdownとJSONでブログを構築できる無料の静的サイトジェネレーター。データベース不要で、GitHub PagesやCloudflare Pagesに公開できます。",
     "permalink": "blogkit",
     "language": "ja",
+    "translation": "en--blogkit",
     "show_in_footer": true
   },
   "download": {
@@ -11,6 +12,7 @@
     "description": "OJapp Blog KitをZIPまたはGitHubテンプレートから導入。Node.jsの準備、site.jsonの設定、ビルド、Cloudflare Pagesへの公開手順を紹介します。",
     "permalink": "download",
     "language": "ja",
+    "translation": "en--download",
     "show_in_footer": true
   },
    "guide": {
@@ -18,18 +20,23 @@
     "description": "スマホならGitHub、PCならVS Code、GitHubを使わないならCloudflare Pagesへ直接アップロード。OJapp Blog Kitの準備・執筆・公開方法を解説します。",
     "permalink": "guide",
     "language": "ja",
+    "translation": "en--guide",
     "show_in_footer": true
    },
    "migrator": {
   "title": "WordPress Migrator | WPからの移行ツール",
   "description": "WordPressのXMLをブラウザ内でBlog Kit形式へ変換します。",
   "permalink": "migrator",
+  "language": "ja",
+  "translation": "en--migrator",
   "show_in_footer": true
 },
 "json-maker": {
   "title": "JSON Maker | Blog Kit用記事データ作成ツール",
   "description": "Markdownで書かれた記事をBlog Kitで使用できるJSON形式に変換します。",
   "permalink": "json-maker",
+  "language": "ja",
+  "translation": "en--json-maker",
   "show_in_footer": true
 },
 "en--blogkit": {
