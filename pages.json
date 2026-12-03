@@ -1,7 +1,7 @@
 {
   "blogkit": {
-    "title": "OJapp Blog Kit公式",
-    "description": "ブログを書く場所を、自分のものにする。MarkdownとJSONで作る、自分のドメインのブログ。",
+    "title": "OJapp Blog Kit｜静的サイトジェネレーター",
+    "description": "OJapp Blog Kitは、MarkdownとJSONでブログを構築できる無料の静的サイトジェネレーター。データベース不要で、GitHub PagesやCloudflare Pagesに公開できます。",
     "permalink": "blogkit",
     "language": "ja",
     "show_in_footer": true
@@ -33,7 +33,7 @@
   "show_in_footer": true
 },
 "en--blogkit": {
-    "title": "OJapp Blog Kit | A Lightweight Markdown Blog Engine",
+    "title": "OJapp Blog Kit | Static Site Generator",
     "description": "Create and publish your own blog with OJapp Blog Kit, a lightweight static site generator built for Markdown.",
     "permalink": "en/blogkit",
     "language": "en",
