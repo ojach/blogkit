@@ -5,7 +5,7 @@
       <span class="bk-kicker"><span class="bk-dot"></span> OJapp Blog Kit · Static Blog Engine</span>
       <h1>ブログを書く場所を、<br><em>自分のものにする。</em></h1>
       <p class="bk-lead">書くことに集中できる、自分のブログを。</p>
-      <p class="bk-hero-text">Markdownで記事を書いて公開。記事一覧、検索、RSS、サイトマップ、OGP画像まで、Blog Kitが生成します。記事もブログも、自分のドメインに積み上げていこう。</p>
+      <p class="bk-hero-text">Markdownで記事を書いて、静的HTMLを生成するブログ特化型の静的サイトジェネレーターです。記事一覧、検索、RSS、サイトマップ、OGP画像まで、Blog Kitが生成します。記事もブログも、自分のドメインに積み上げていこう。</p>
       <div class="bk-actions"><a class="bk-btn bk-btn-primary" href="https://github.com/ojach/blogkit-template" target="_blank" rel="noopener noreferrer">GitHubテンプレートを使う <span aria-hidden="true">↗</span></a><a class="bk-btn bk-btn-ghost" href="#download">ZIPから始める <span aria-hidden="true">↓</span></a></div>
       <div class="bk-hero-foot">Write freely. Own what you build. <span>·</span> No database. No lock-in.</div>
     </div>
