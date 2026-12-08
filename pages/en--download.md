@@ -54,7 +54,7 @@ npm run build</code></pre></div><p>Once complete, the static files ready to publ
     </div>
   </section>
 
-  <section class="bkdl-footer-cta"><div class="bkdl-inner"><p class="bkdl-kicker">YOUR BLOG, YOUR DOMAIN</p><h2>View GitHub template ↗</h2><p>Your writing, on your own domain.</p><div class="bkdl-actions"><a class="bkdl-btn bkdl-btn-primary" href="/en/migrator/">To migrate from WordPress, you can also use Blog Kit Migrator.</a><a class="bkdl-btn bkdl-btn-outline" href="/en/migrator/">View Migrator ↗</a></div></div></section>
+  <section class="bkdl-footer-cta"><div class="bkdl-inner"><p class="bkdl-kicker">YOUR BLOG, YOUR DOMAIN</p><h2>View GitHub template ↗</h2><p>Your writing, on your own domain.</p><div class="bkdl-actions"><a class="bkdl-btn bkdl-btn-primary" href="/en/migrator/">To migrate from WordPress, you can also use Blog Kit Migrator.</a><a class="bkdl-btn bkdl-btn-outline" href="/en/blogkit/">View BlogKit ↗</a></div></div></section>
 </div>
 <script>
 (function () {
