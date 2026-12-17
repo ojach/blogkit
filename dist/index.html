@@ -9,10 +9,22 @@
 .prose .code-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}
 .prose .code-grid>.code-block{min-width:0;margin:0}
 .prose .code-grid .shiki{max-width:100%;overflow-x:auto}
+</style><style>
+.footer-external-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 16px}
+.footer-external-links a{color:var(--muted);font-size:.9rem;font-weight:550}
+.footer-external-links a:hover{color:var(--brand)}
+.footer-pages:has(+ .footer-external-links){padding-bottom:0;margin-bottom:16px}
+@media(max-width:760px){.footer-external-links{gap:8px 18px}}
 </style><!-- Add optional site-wide code for the <head> here. Leave empty if unused. -->
 <meta name="ojapp:icon" content="https://ojapp.app/icon/icon.webp">
 <script defer src="https://ojapp.app/js/ojapp_1p1a.js"></script>
-</head><body><header class="site-header"><div class="header-inner"><a class="brand" href="/">OJapp Blog Kit</a><nav class="nav"><a href="/">記事一覧</a><a href="/rss.xml">RSS</a><a href="/en/" lang="en">EN</a></nav></div></header><main class="page">
+<style>
+.footer-brand-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 18px}
+.footer-all-pages-link{font-size:.85em;font-weight:400}
+.all-pages-list{list-style:none;padding:0;margin:12px 0 28px}
+.all-pages-list li{padding:5px 0;overflow-wrap:anywhere}
+.all-pages-section{margin-top:28px}
+</style></head><body><header class="site-header"><div class="header-inner"><a class="brand" href="/">OJapp Blog Kit</a><nav class="nav"><a href="/">記事一覧</a><a href="/rss.xml">RSS</a><a href="/en/" lang="en">EN</a></nav></div></header><main class="page">
   <div class="home-grid">
     <section>
       <div class="intro">
@@ -43,6 +55,6 @@
     </aside>
   </div>
 </main>
-<script src="/js/search.js" defer></script>
-<footer class="footer"><div class="footer-inner"><a class="footer-brand" href="/">OJapp Blog Kit</a><nav class="footer-pages" aria-label=""><a href="/blogkit/">OJapp Blog Kit公式</a><a href="/download/">Blog Kit ダウンロード・導入ガイド</a><a href="/guide/">Blog Kit ガイド｜自分に合ったブログの運営方法</a><a href="/json-maker/">JSON Maker | Blog Kit用記事データ作成ツール</a><a href="/migrator/">WordPress Migrator | WPからの移行ツール</a></nav><p class="footer-tagline">Built for the OJapp Blog Kit.</p></div></footer><!-- Add optional site-wide code before </body> here. Leave empty if unused. -->
+<script src="/js/search.js?v=1" defer></script>
+<footer class="footer"><div class="footer-inner"><div class="footer-brand-row"><a class="footer-brand" href="/">OJapp Blog Kit</a><a class="footer-all-pages-link" href="/all-pages/">ページ一覧</a></div><nav class="footer-pages" aria-label=""><a href="/blogkit/">OJapp Blog Kit｜静的サイトジェネレーター</a><a href="/download/">Blog Kit ダウンロード・導入ガイド</a><a href="/guide/">Blog Kit ガイド｜自分に合ったブログの運営方法</a><a href="/json-maker/">JSON Maker | Blog Kit用記事データ作成ツール</a><a href="/migrator/">WordPress Migrator | WPからの移行ツール</a></nav><p class="footer-tagline">Built for the OJapp Blog Kit.</p></div></footer><!-- Add optional site-wide code before </body> here. Leave empty if unused. -->
 </body></html>
