@@ -5,6 +5,7 @@
   "author": "OJapp",
   "brand_color": "#187a68",
   "icon": "icon.webp",
+  "pwa_icon": "icon.webp",
   "author_image": "",
   "language": "ja-JP",
   "shiki_theme": "github-dark-default",
