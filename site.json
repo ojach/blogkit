@@ -10,6 +10,33 @@
   "shiki_theme": "github-dark-default",
   "features": {
     "article_summary": true,
-    "article_pwa_icons": false
+    "article_pwa_icons": false,
+    "article_attributes": true,
+    "article_toc": true,
+    "article_next": true,
+    "article_author": true,
+    "article_share": true,
+    "image_webp": true
+  },
+  "display": {
+    "articles_per_page": 15,
+    "recommendations_count": 3,
+    "toc_open": true
+  },
+  "image": {
+    "webp_quality": 82
+  },
+  "footer": {
+    "credit": "Built for the OJapp Blog Kit.",
+    "about": {
+      "ja": {
+        "title": "Blog Kitついて",
+        "description": "Markdownで記事を書いて、静的HTMLを生成するブログ特化型の静的サイトジェネレーターです。記事一覧、検索、RSS、サイトマップ、OGP画像まで、Blog Kitが生成します。記事もブログも、自分のドメインに積み上げていこう。"
+      },
+      "en": {
+        "title": "About this blog",
+        "description": "A static site generator specialized for blogs, written in Markdown and generating static HTML. It creates article lists, search functionality, RSS feeds, sitemaps, and OGP images. Whether it's articles or a blog, build it on your own domain."
+      }
+    }
   }
 }
