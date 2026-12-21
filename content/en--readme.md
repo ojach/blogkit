@@ -1,5 +1,6 @@
 ---
 published: 2026-10-15
+updated: 2026-12-21
 ---
 
 # OJapp Blog Kit Complete Guide | From Configuration to Writing and Publishing
@@ -609,9 +610,9 @@ You don't need to create these files manually for each article.
 
 If you're new to Blog Kit, start here:
 
-**[Installation Guide](https://blogkit.ojapp.app/download/)**
+**[Installation Guide](https://blogkit.ojapp.app/en/guide/)**
 
-Download Blog Kit and follow the setup instructions.
+Learn how to launch your blog using Deploy to Cloudflare and follow the setup instructions.
 
 **[Publishing Workflow Guide](https://blogkit.ojapp.app/guide/)**
 

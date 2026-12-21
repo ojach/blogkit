@@ -1,3 +1,7 @@
+---
+updated: 2026-12-21
+---
+
 # OJapp Blog Kit 完全ガイド｜設定ファイルから記事作成・公開まで
 
 OJapp Blog Kitは、MarkdownとJSONでブログを管理する静的サイトジェネレーターです。
@@ -622,9 +626,9 @@ GitHubとCloudflare Pagesなどを連携している場合は、設定したビ�
 
 初めてBlog Kitを使う場合は、次のページを確認してください。
 
-**[導入ガイド](https://blogkit.ojapp.app/download/)**
+**[導入ガイド](https://blogkit.ojapp.app/guide/)**
 
-Blog Kitのダウンロードと導入手順を案内しています。
+Deploy to Cloudflareを使ったブログの開設方法と導入手順を案内しています。
 
 **[運用方法ガイド](https://blogkit.ojapp.app/guide/)**
 

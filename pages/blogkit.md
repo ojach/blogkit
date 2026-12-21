@@ -6,7 +6,7 @@
       <h1>ブログを書く場所を、<br><em>自分のものにする。</em></h1>
       <p class="bk-lead">書くことに集中できる、自分のブログを。</p>
       <p class="bk-hero-text">Markdownで記事を書いて、静的HTMLを生成するブログ特化型の静的サイトジェネレーターです。記事一覧、検索、RSS、サイトマップ、OGP画像まで、Blog Kitが生成します。記事もブログも、自分のドメインに積み上げていこう。</p>
-      <div class="bk-actions"><a class="bk-btn bk-btn-primary" href="https://github.com/ojach/blogkit-template" target="_blank" rel="noopener noreferrer">GitHubテンプレートを使う <span aria-hidden="true">↗</span></a><a class="bk-btn bk-btn-ghost" href="#download">ZIPから始める <span aria-hidden="true">↓</span></a></div>
+      <div class="bk-actions"><a class="bk-btn bk-btn-primary" href="https://deploy.workers.cloudflare.com/?url=https://github.com/ojach/blogkit-template" target="_blank" rel="noopener noreferrer">Deploy to Cloudflare <span aria-hidden="true">↗</span></a><a class="bk-btn bk-btn-ghost" href="https://github.com/ojach/blogkit-template" target="_blank" rel="noopener noreferrer">GitHubを見る ↗</a></div><p class="bk-deploy-note">Node.js・npmのインストール不要。GitHubとCloudflareのアカウントで始められます。</p>
       <div class="bk-hero-foot">Write freely. Own what you build. <span>·</span> No database. No lock-in.</div>
     </div>
     <div class="bk-editor" aria-label="Markdown記事のイメージ">
@@ -25,22 +25,17 @@
     <div class="bk-feature"><span class="bk-feature-icon">02 / ⚡</span><h3>公開に必要なものを自動生成</h3><p>記事一覧、検索、RSS、サイトマップ、OGP画像。ビルドすれば公開用の静的ファイルが完成します。</p></div>
     <div class="bk-feature"><span class="bk-feature-icon">03 / ◈</span><h3>読みやすい記事ページ</h3><p>コードの色分けやコピー機能、関連記事への導線。PCでもスマートフォンでも読みやすいデザイン。</p></div>
     <div class="bk-feature"><span class="bk-feature-icon">04 / ▤</span><h3>普通のファイルで管理</h3><p>記事はMarkdown、設定はJSON。データベースや専用の管理画面に記事を閉じ込めません。</p></div>
-    <div class="bk-feature"><span class="bk-feature-icon">05 / ↗</span><h3>GitHubで公開を自動化</h3><p>GitHub ActionsやCloudflare Pagesと組み合わせて、更新から公開までを自動化できます。</p></div>
+    <div class="bk-feature"><span class="bk-feature-icon">05 / ↗</span><h3>GitHubで公開を自動化</h3><p>Cloudflare Workersなら開設から公開まで自動化。GitHubに記事を追加・更新するだけで再公開できます。</p></div>
     <div class="bk-feature"><span class="bk-feature-icon">06 / ✦</span><h3>AIとも相性がいい</h3><p>MarkdownとJSONだから、AIと下書きやメタ情報を整理しやすい。もちろん、AIなしでも書けます。</p></div>
   </div></section>
 
-  <section class="bk-section bk-paths" id="start"><div class="bk-section-head"><span class="bk-eyebrow">GET STARTED</span><h2>始め方は、ひとつじゃない。</h2></div><div class="bk-path-grid"><div class="bk-path"><span class="bk-path-tag">START FRESH</span><h3>新しくブログを始める</h3><p>テンプレートを使って自分のブログを作成。Markdownで記事を書き、GitHub PagesやCloudflare Pagesで公開します。</p><ol><li>テンプレートをコピー</li><li>ブログ名とURLを設定</li><li>記事を書いて公開</li></ol><a href="https://github.com/ojach/blogkit-template" target="_blank" rel="noopener noreferrer">GitHubテンプレートを見る ↗</a></div><div class="bk-path"><span class="bk-path-tag">MOVE FROM WORDPRESS</span><h3>WordPressから移行する</h3><p>WordPressのエクスポートXMLをBlog Kit用に変換。記事・固定ページ・公開日・URLなどの移行を支援します。</p><ol><li>WordPressからXMLを書き出す</li><li>Migratorで変換する</li><li>内容を確認して公開</li></ol><a href="#migrator">Migratorについて見る ↓</a></div></div></section>
+  <section class="bk-section bk-paths" id="start"><div class="bk-section-head"><span class="bk-eyebrow">GET STARTED</span><h2>始め方は、ひとつじゃない。</h2></div><div class="bk-path-grid"><div class="bk-path"><span class="bk-path-tag">START FRESH</span><h3>新しくブログを始める</h3><p>Deploy to Cloudflareで自分専用のGitHubリポジトリを作成し、ブログを自動公開できます。</p><ol><li>GitHubとCloudflareを連携して開設</li><li>site.jsonにブログ名と実際の公開URLを設定</li><li>記事を書いてGitHubにコミット</li></ol><a class="bk-path-deploy" href="https://deploy.workers.cloudflare.com/?url=https://github.com/ojach/blogkit-template" target="_blank" rel="noopener noreferrer">Deploy to Cloudflare ↗</a></div><div class="bk-path"><span class="bk-path-tag">MOVE FROM WORDPRESS</span><h3>WordPressから移行する</h3><p>WordPressのエクスポートXMLをBlog Kit用に変換。記事・固定ページ・公開日・URLなどの移行を支援します。</p><ol><li>WordPressからXMLを書き出す</li><li>Migratorで変換する</li><li>内容を確認して公開</li></ol><a href="#migrator">Migratorについて見る ↓</a></div></div></section>
 
   <section class="bk-section bk-language" id="languages"><div><span class="bk-eyebrow">MULTILINGUAL</span><h2>日本語も、英語も。<br>ひとつのブログで。</h2><p>記事ごとに言語を設定でき、日英の一覧と記事表示に対応。翻訳記事を紐付ければ、言語切り替えリンクや検索エンジン向けの言語情報も出力できます。</p></div><div class="bk-language-card"><div><span>JA</span><strong>自分のブログを持とう。</strong></div><div class="bk-lang-connector">⇄</div><div><span>EN</span><strong>Make your blog your own.</strong></div><small>One blog. More than one language.</small></div></section>
 
   <section class="bk-section bk-migrator" id="migrator"><div class="bk-migrator-content"><span class="bk-eyebrow">WORDPRESS MIGRATOR</span><h2>記事を、次の場所へ。</h2><p>WordPressのエクスポートXMLから、Blog Kitで使える記事ファイルと設定JSONを生成。Polylangの翻訳対応表にも対応しています。</p><div class="bk-privacy"><strong>🔒 データを手元で扱うために</strong><p>ブラウザ版は、ファイルを外部サーバーに送らず端末内で変換する設計で準備中です。公開時に通信・保存の有無を検証して明記します。不安な方には、ローカルで実行できるMigratorも用意します。</p></div><p class="bk-note">※ テーマ独自の装飾・プラグイン機能・画像・内部リンクなどは、移行後に確認が必要です。</p><span class="bk-coming">BROWSER VERSION — COMING SOON</span></div><div class="bk-migrate-visual"><div class="bk-file"><span>W</span> wordpress.xml</div><div class="bk-convert">↓ <small>Blog Kit Migrator</small> ↓</div><div class="bk-file bk-file-output"><span>MD</span> content/*.md</div><div class="bk-file bk-file-output"><span>{ }</span> articles.json</div><div class="bk-file bk-file-output"><span>{ }</span> pages.json</div></div></section>
 
-  <section class="bk-section bk-download" id="download"><div class="bk-section-head"><span class="bk-eyebrow">DOWNLOAD &amp; DEPLOY</span><h2>自分のブログを、始めよう。</h2><p>GitHubテンプレートから始めるか、配布ZIPを使ってローカルでセットアップできます。</p></div><div class="bk-download-grid"><a class="bk-download-card" href="https://github.com/ojach/blogkit-template" target="_blank" rel="noopener noreferrer"><span>↗</span><h3>GitHub Template</h3><p>GitHub上で新しいブログを作成する</p><strong>Use this template →</strong></a><a href="https://blogkit.ojapp.app/download/" class="bk-download-card">
-  <span>↓</span>
-  <h3>Download ZIP</h3>
-  <p>配布ZIPからローカルでセットアップする</p>
-  <strong>ダウンロードはこちら →</strong>
-</a></div><p class="bk-bottom-note">
+  <section class="bk-section bk-download" id="download"><div class="bk-section-head"><span class="bk-eyebrow">DEPLOY &amp; SOURCE</span><h2>自分のブログを、始めよう。</h2><p>Cloudflare Workersで自動開設。自分で環境を構築したい方はGitHubからソースを取得できます。</p></div><div class="bk-download-grid"><a class="bk-download-card bk-deploy-card" href="https://deploy.workers.cloudflare.com/?url=https://github.com/ojach/blogkit-template" target="_blank" rel="noopener noreferrer"><span>↗</span><h3>Deploy to Cloudflare</h3><p>自分のブログを自動で開設・公開する</p><strong>ブログを開設する →</strong></a><a class="bk-download-card" href="https://github.com/ojach/blogkit-template" target="_blank" rel="noopener noreferrer"><span>↗</span><h3>GitHub</h3><p>ソースコード・README・ZIPの取得</p><strong>リポジトリを見る →</strong></a></div><p class="bk-bottom-note">
   OJapp Blog Kitは無料で利用できる
   MITライセンスのオープンソースソフトウェアです。
   個人利用・商用利用ともに無料。

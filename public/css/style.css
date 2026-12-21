@@ -740,3 +740,8 @@ main.page-document:has(.blogkit-lp)>.prose{max-width:none;margin:0;padding:0}
 #ojjson .ojjson-hidden{display:none!important}
 @media(max-width:850px){#ojjson .ojjson-layout{grid-template-columns:1fr}#ojjson .ojjson-sticky{position:static}#ojjson .ojjson-card{padding:19px}#ojjson .ojjson-hero{padding:25px 20px}}
 @media(max-width:520px){#ojjson .ojjson-two{grid-template-columns:1fr}#ojjson .ojjson-switch button{font-size:12px}}
+
+/* Blog Kit deployment CTA */
+.blogkit-lp .bk-deploy-note{margin-top:12px;color:#b4c8c5;font-size:12px}
+.blogkit-lp .bk-deploy-card{background:#eff9f3;border-color:#83bda2}
+.blogkit-lp .bk-deploy-card:hover{background:#e4f5eb}
