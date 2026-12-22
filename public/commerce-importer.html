@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Commerce Importer | OJapp Blog Kit</title>
+<style>
+:root{color-scheme:light;--ink:#18252c;--muted:#637179;--line:#dfe6e6;--brand:#14796c;--soft:#f4f7f6}
+*{box-sizing:border-box}body{margin:0;background:var(--soft);font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;color:var(--ink);line-height:1.6}
+header{background:white;border-bottom:1px solid var(--line)}.header-inner{max-width:860px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:700;font-size:.95rem}.version{color:var(--muted);font-size:.8rem}
+main{max-width:860px;margin:0 auto;padding:46px 24px 64px}h1{font-size:clamp(2rem,5vw,2.9rem);letter-spacing:-.045em;margin:0 0 8px;line-height:1.2}h2{font-size:1.15rem;margin:0 0 20px}p{margin:0 0 16px}.intro{color:var(--muted);max-width:600px;margin-bottom:30px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:28px;margin-top:20px}
+label{font-weight:650;display:block;margin:17px 0 6px;font-size:.92rem}input{font:inherit;width:100%;min-width:0;border:1px solid #cdd8d7;border-radius:8px;padding:12px;background:white;color:var(--ink)}input[type=file]{padding:12px;background:var(--soft)}input::file-selector-button{font:inherit;border:0;border-radius:5px;background:#dcece8;color:var(--brand);padding:8px 12px;margin-right:10px;cursor:pointer}input:focus-visible,button:focus-visible{outline:3px solid #75b8a7;outline-offset:2px}
+.hint{font-size:.83rem;color:var(--muted);margin:7px 0 0}button{font:inherit;font-weight:650;border:0;border-radius:8px;background:var(--brand);color:white;padding:14px 20px;cursor:pointer}button:disabled{background:#a5b3b1;cursor:not-allowed}#convert{width:100%;margin-top:26px}.privacy{font-size:.8rem;color:var(--muted);margin:12px 0 0;text-align:center}.error{margin:14px 0;color:#ad251d;background:#fff0ef;border-radius:8px;padding:12px;white-space:pre-wrap;font-size:.9rem}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 22px}.metric{border-radius:9px;background:var(--soft);padding:14px;min-width:0}.metric span{font-size:.78rem;color:var(--muted);display:block}.metric strong{font-size:1.65rem;display:block;line-height:1.3;margin-top:3px}.table-wrap{overflow:auto;max-height:420px;border-top:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{font-size:.78rem;color:var(--muted);background:white;position:sticky;top:0}td:nth-child(2),td:nth-child(3),th:nth-child(2),th:nth-child(3){white-space:nowrap;text-align:right}.status{white-space:nowrap;font-size:.8rem}.sold{color:#a45b14}.actions{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.actions button{flex:1}details{font-size:.9rem;color:var(--muted);margin-top:16px}summary{cursor:pointer}ol{padding-left:22px}a{color:var(--brand)}[hidden]{display:none!important}.ok{color:var(--brand);font-size:.88rem;font-weight:650}
+@media(max-width:540px){main{padding:28px 16px 48px}.panel{padding:20px 16px}.header-inner{padding:14px 16px}.metric{padding:11px 8px}.stats{gap:7px}.metric strong{font-size:1.4rem}.metric span{font-size:.72rem}td,th{padding:10px 5px}.actions{display:block}.actions button{width:100%;margin-top:12px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><span class="brand">OJapp Blog Kit</span><span class="version">Commerce Importer · v0.1</span></div></header>
+<main>
+<h1>Commerce Importer</h1>
+<p class="intro">BASEの商品CSVを、Blog Kit Commerce用の <code>products.json</code> に変換します。</p>
+<section class="panel" aria-labelledby="input-heading">
+<h2 id="input-heading">ショップ情報とCSV</h2>
+<form id="import-form">
+<label for="shop-url">ショップURL</label>
+<input id="shop-url" type="url" placeholder="https://example.base.shop/" required autocomplete="url">
+<label for="shop-name">ショップ名（任意）</label>
+<input id="shop-name" placeholder="ショップ名" autocomplete="organization">
+<label for="csv-file">商品CSVファイル</label>
+<input id="csv-file" type="file" accept=".csv,text/csv" required>
+<p class="hint">BASEのCSV商品管理 Appで、登録済み商品の編集用CSVをダウンロードしてください。</p>
+<details><summary>必要なCSV出力項目</summary><p>説明、価格、在庫数、公開状態、表示順、画像を選択してください。種類在庫数も選択できます。商品ID・商品名は必須項目です。</p><a href="https://help.thebase.in/hc/ja/articles/900000043803" target="_blank" rel="noopener noreferrer">BASE公式のCSV商品管理ガイド ↗</a></details>
+<button id="convert" type="submit">商品データを変換する</button>
+<p class="privacy">CSVとJSONはブラウザ内だけで処理されます。サーバーに送信されません。</p>
+</form>
+<p id="error" class="error" role="alert" hidden></p>
+</section>
+<section id="result" class="panel" hidden aria-labelledby="result-heading">
+<h2 id="result-heading">変換結果</h2>
+<p class="ok" id="result-message" role="status"></p>
+<div class="stats">
+<div class="metric"><span>公開商品</span><strong id="count">0</strong></div>
+<div class="metric"><span>商品画像</span><strong id="images">0</strong></div>
+<div class="metric"><span>非公開除外</span><strong id="skipped">0</strong></div>
+</div>
+<div class="table-wrap"><table><thead><tr><th>商品名</th><th>価格</th><th>在庫</th><th>状態</th></tr></thead><tbody id="items"></tbody></table></div>
+<p class="hint">在庫・価格はCSV出力時点の情報です。販売開始・終了日時はCSVにないため、販売状況は公開状態と在庫数から判定しています。画像URLはBASEの現在のCDN形式から組み立てています。Shift_JIS形式のCSVでは、元の商品説明に含まれる絵文字や特殊記号が「?」に置き換わっている場合があります。公開前に商品説明を確認してください。</p>
+<div class="actions"><button id="download" type="button">products.json をダウンロード</button></div>
+<p class="hint">生成ファイルをCommerceのルートに置いて再ビルドしてください。既存JSONの手動編集内容は別途保管してください。</p>
+</section>
+</main>
+<script>
+"use strict";
+function decodeCsv(bytes) {
+  try { return new TextDecoder('utf-8',{fatal:true}).decode(bytes); }
+  catch { return new TextDecoder('shift_jis',{fatal:true}).decode(bytes); }
+}
+function parseCsv(text) {
+  text=text.replace(/^\uFEFF/,'');
+  const rows=[];let row=[],field='',quoted=false,closed=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(quoted){if(c==='"'){if(text[i+1]==='"'){field+='"';i++}else{quoted=false;closed=true}}else field+=c;continue}
+    if(c===','){row.push(field);field='';closed=false;continue}
+    if(c==='\r'||c==='\n'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);if(row.some(v=>v!==''))rows.push(row);row=[];field='';closed=false;continue}
+    if(c==='"'&&!field&&!closed){quoted=true;continue}
+    if(closed||c==='"')throw new Error('CSVの引用符が不正です。BASEから再ダウンロードしてください。');
+    field+=c;
+  }
+  if(quoted)throw new Error('CSVの末尾が途中で切れています。');
+  if(row.length||field||closed){row.push(field);if(row.some(v=>v!==''))rows.push(row)}
+  return rows;
+}
+const CDN='https://baseec-img-mng.akamaized.net/images/item/origin/';
+const SQUARE='?imformat=generic&q=90&im=Resize,width=900,height=900,aspect=fill,type=normal;Crop,width=900,height=900,gravity=Center';
+function convertBaseCsv(text,shopInput,name='',filename='') {
+  let shop;
+  try{shop=new URL(shopInput.trim())}catch{throw new Error('ショップURLを正しく入力してください。')}
+  if(shop.protocol!=='https:'||shop.username||shop.password||shop.search||shop.hash||shop.pathname!=='/'||shop.port)throw new Error('ショップのHTTPSトップページURL（商品ページではないURL）を入力してください。');
+  const [header,...rows]=parseCsv(text);
+  if(!header)throw new Error('CSVファイルが空です。');
+  const columns=header.map(s=>s.trim());if(new Set(columns).size!==columns.length)throw new Error('CSVの列名が重複しています。');
+  for(const k of ['商品ID','商品名','説明','価格','在庫数','公開状態','画像1'])if(!columns.includes(k))throw new Error('必要な列がありません：'+k+'。BASEで項目を選択して再ダウンロードしてください。');
+  const groups=new Map();
+  for(let i=0;i<rows.length;i++){
+    if(rows[i].length!==columns.length)throw new Error('CSVの列数が一致しません（データ行 '+(i+1)+'）。');
+    const r=Object.fromEntries(columns.map((k,j)=>[k,rows[i][j]]));
+    const id=r['商品ID'].trim();
+    if(!/^\d+$/.test(id)||!r['商品名'].trim())throw new Error('商品IDまたは商品名が不正です（データ行 '+(i+1)+'）。登録済み商品のCSVを使用してください。');
+    if(!groups.has(id))groups.set(id,[]);
+    groups.get(id).push(r);
+  }
+  const products=[];let skipped=0;
+  function integer(s,label,id,nullable=false){
+    if(nullable&&!s.trim())return null;
+    if(!/^\d+$/.test(s.trim())||!Number.isSafeInteger(Number(s)))throw new Error(label+'が不正です（商品ID '+id+'）。');
+    return Number(s);
+  }
+  for(const [id,group] of groups){
+    const r=group[0],visible=r['公開状態'].trim();
+    if(!['0','1'].includes(visible)||group.some(x=>x['公開状態'].trim()!==visible))throw new Error('公開状態が不正・不一致です（商品ID '+id+'）。');
+    if(visible==='0'){skipped++;continue}
+    const stock=integer(r['在庫数'],'在庫数',id),price=integer(r['価格'],'価格',id,true);
+    const filenames=[];
+    for(let j=1;j<=20;j++)for(const item of group){
+      const image=(item['画像'+j]||'').trim();
+      if(!image)continue;
+      if(!/^[a-f0-9]{32}\.(?:jpg|jpeg|png|webp|gif)$/i.test(image))throw new Error('対応していない画像ファイル名です（商品ID '+id+'）。'+image);
+      if(!filenames.includes(image))filenames.push(image);
+    }
+    const images=filenames.map(x=>CDN+x+'?imformat=generic');
+    const order=/^\d+$/.test(r['表示順']||'')?Number(r['表示順']):Infinity;
+    products.push({order,product:{id:'base-'+id,title:r['商品名'],description:r['説明'],permalink:'base-'+id,categories:[],images,thumbnail:filenames.length?CDN+filenames[0]+SQUARE:null,price,currency:'JPY',stock,status:stock>0?'available':'sold_out',shop_url:new URL('/items/'+id,shop).href,source:'base',source_id:id,updated:null}});
+  }
+  products.sort((a,b)=>a.order-b.order);
+  const filenameId=filename.match(/^(.+)-\d{14}\.csv$/i)?.[1];
+  const shopId=filenameId||shop.hostname;
+  return {schema:'ojapp-products-v1',source:'base',shop:{id:shopId,title:name.trim()||shop.hostname,url:shop.href},imported_at:new Date().toISOString(),skipped,products:products.map(p=>p.product)};
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+let catalog=null, run=0;
+const form=$('import-form');
+function clear(){run++;catalog=null;$('result').hidden=true;$('error').hidden=true;$('convert').disabled=false;$('convert').textContent='商品データを変換する';}
+for(const el of form.querySelectorAll('input'))el.addEventListener('input',clear);
+form.addEventListener('submit',async e=>{
+  e.preventDefault();clear();const stamp=run;
+  $('convert').disabled=true;$('convert').textContent='変換中…';
+  try{
+    const file=$('csv-file').files[0];if(!file)throw new Error('CSVを選択してください。');
+    if(file.size>40*1024*1024)throw new Error('40MB以下のCSVを選択してください。');
+    const url=$('shop-url').value,name=$('shop-name').value;
+    const bytes=await file.arrayBuffer();if(stamp!==run)return;
+    catalog=convertBaseCsv(decodeCsv(bytes),url,name,file.name);
+    const p=catalog.products;
+    $('count').textContent=p.length.toLocaleString('ja-JP');$('images').textContent=p.reduce((a,x)=>a+x.images.length,0).toLocaleString('ja-JP');$('skipped').textContent=catalog.skipped.toLocaleString('ja-JP');
+    $('result-message').textContent=p.length?'変換が完了しました。':'公開商品がありません。空の商品一覧が生成されます。';
+    $('items').replaceChildren();
+    const frag=document.createDocumentFragment();
+    for(const item of p){
+      const tr=document.createElement('tr');
+      for(const value of [item.title,item.price==null?'—':'¥'+item.price.toLocaleString('ja-JP'),item.stock,item.status==='available'?'在庫あり':'売り切れ']){
+        const td=document.createElement('td');td.textContent=value;tr.append(td);
+      }
+      tr.lastChild.className='status'+(item.status==='sold_out'?' sold':'');frag.append(tr);
+    }
+    $('items').append(frag);$('result').hidden=false;
+    $('result').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(error){if(stamp!==run)return;catalog=null;$('error').textContent=error.message;$('error').hidden=false}
+  finally{if(stamp===run){$('convert').disabled=false;$('convert').textContent='商品データを変換する'}}
+});
+$('download').addEventListener('click',()=>{
+  if(!catalog)return;
+  const blob=new Blob([JSON.stringify(catalog,null,2)+'\n'],{type:'application/json;charset=utf-8'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='products.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
+</script>
+</body>
+</html>
