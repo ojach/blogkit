@@ -1,3 +1,7 @@
+---
+updated: 2026-12-22
+---
+
 <div class="blogkit-lp">
   <section class="bk-hero" id="top">
     <div class="bk-orb bk-orb-one"></div><div class="bk-orb bk-orb-two"></div>
@@ -28,6 +32,26 @@
     <div class="bk-feature"><span class="bk-feature-icon">05 / ↗</span><h3>GitHubで公開を自動化</h3><p>Cloudflare Workersなら開設から公開まで自動化。GitHubに記事を追加・更新するだけで再公開できます。</p></div>
     <div class="bk-feature"><span class="bk-feature-icon">06 / ✦</span><h3>AIとも相性がいい</h3><p>MarkdownとJSONだから、AIと下書きやメタ情報を整理しやすい。もちろん、AIなしでも書けます。</p></div>
   </div></section>
+
+  <section class="bk-section" id="vscode">
+  <div class="bk-section-head">
+    <span class="bk-eyebrow">VS CODE EXTENSION</span>
+    <h2>書きながら、<br>完成形を確認する。</h2>
+    <p>OJapp Blog Kit専用のVS Code拡張機能を無料で提供しています。記事を書く環境も、もっとシンプルに。</p>
+  </div>
+  <div class="bk-path">
+    <span class="bk-path-tag">OJAPP BLOG KIT PREVIEW</span>
+    <h3>記事の作成からプレビューまで。</h3>
+    <p>Markdownで記事を書きながら、ブログのデザインをリアルタイムで確認。記事情報やメタデータの設定もサポートします。</p>
+    <ul>
+      <li>Markdownのリアルタイムプレビュー</li>
+      <li>ブログのCSSを反映した記事表示</li>
+      <li>記事情報・メタデータの編集サポート</li>
+      <li>日本語・英語のインターフェース</li>
+    </ul>
+    <a href="https://marketplace.visualstudio.com/items?itemName=ojapp.ojapp-blogkit-preview" target="_blank" rel="noopener noreferrer">Visual Studio Marketplaceで見る ↗</a>
+  </div>
+</section>
 
   <section class="bk-section bk-paths" id="start"><div class="bk-section-head"><span class="bk-eyebrow">GET STARTED</span><h2>始め方は、ひとつじゃない。</h2></div><div class="bk-path-grid"><div class="bk-path"><span class="bk-path-tag">START FRESH</span><h3>新しくブログを始める</h3><p>Deploy to Cloudflareで自分専用のGitHubリポジトリを作成し、ブログを自動公開できます。</p><ol><li>GitHubとCloudflareを連携して開設</li><li>site.jsonにブログ名と実際の公開URLを設定</li><li>記事を書いてGitHubにコミット</li></ol><a class="bk-path-deploy" href="https://deploy.workers.cloudflare.com/?url=https://github.com/ojach/blogkit-template" target="_blank" rel="noopener noreferrer">Deploy to Cloudflare ↗</a></div><div class="bk-path"><span class="bk-path-tag">MOVE FROM WORDPRESS</span><h3>WordPressから移行する</h3><p>WordPressのエクスポートXMLをBlog Kit用に変換。記事・固定ページ・公開日・URLなどの移行を支援します。</p><ol><li>WordPressからXMLを書き出す</li><li>Migratorで変換する</li><li>内容を確認して公開</li></ol><a href="#migrator">Migratorについて見る ↓</a></div></div></section>
 

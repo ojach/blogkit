@@ -1,3 +1,7 @@
+---
+updated: 2026-12-22
+---
+
 <div class="blogkit-lp">
   <section class="bk-hero" id="top">
     <div class="bk-orb bk-orb-one"></div><div class="bk-orb bk-orb-two"></div>
@@ -28,6 +32,26 @@
     <div class="bk-feature"><span class="bk-feature-icon">05 / ↗</span><h3>Automate publishing with GitHub</h3><p>Cloudflare Workers automates setup and publishing. Commit your changes to GitHub to rebuild and publish automatically.</p></div>
     <div class="bk-feature"><span class="bk-feature-icon">06 / ✦</span><h3>Works well with AI</h3><p>Markdown and JSON make it easy to work with AI on drafts and metadata. You can write without AI, too.</p></div>
   </div></section>
+
+  <section class="bk-section" id="vscode">
+  <div class="bk-section-head">
+    <span class="bk-eyebrow">VS CODE EXTENSION</span>
+    <h2>See your blog<br>as you write.</h2>
+    <p>OJapp Blog Kit offers a free, dedicated VS Code extension designed to make your writing workflow even simpler.</p>
+  </div>
+  <div class="bk-path">
+    <span class="bk-path-tag">OJAPP BLOG KIT PREVIEW</span>
+    <h3>From writing to previewing.</h3>
+    <p>Write articles in Markdown and preview them in real time using your blog's own design. Manage article information and metadata directly within your editor.</p>
+    <ul>
+      <li>Real-time Markdown preview</li>
+      <li>Article preview using your blog's CSS</li>
+      <li>Article information and metadata editing</li>
+      <li>Japanese and English interfaces</li>
+    </ul>
+    <a href="https://marketplace.visualstudio.com/items?itemName=ojapp.ojapp-blogkit-preview" target="_blank" rel="noopener noreferrer">View on Visual Studio Marketplace ↗</a>
+  </div>
+</section>
 
   <section class="bk-section bk-paths" id="start"><div class="bk-section-head"><span class="bk-eyebrow">GET STARTED</span><h2>More than one way to start.</h2></div><div class="bk-path-grid"><div class="bk-path"><span class="bk-path-tag">START FRESH</span><h3>Start a new blog</h3><p>Deploy to Cloudflare creates your own GitHub repository and publishes your blog automatically.</p><ol><li>Connect GitHub and Cloudflare and deploy</li><li>Set your blog name and actual public URL in <code>site.json</code></li><li>Write articles and commit to GitHub</li></ol><a class="bk-path-deploy" href="https://deploy.workers.cloudflare.com/?url=https://github.com/ojach/blogkit-template" target="_blank" rel="noopener noreferrer">Deploy to Cloudflare ↗</a></div><div class="bk-path"><span class="bk-path-tag">MOVE FROM WORDPRESS</span><h3>Migrate from WordPress</h3><p>Convert WordPress export XML into Blog Kit data. Migrate articles, pages, dates, URLs, and more.</p><ol><li>Export XML from WordPress</li><li>Convert with Migrator</li><li>Review and publish</li></ol><a href="#migrator">Learn about Migrator ↓</a></div></div></section>
 
