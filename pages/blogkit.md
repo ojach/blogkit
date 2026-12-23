@@ -1,7 +1,3 @@
----
-updated: 2026-12-22
----
-
 <div class="blogkit-lp">
   <section class="bk-hero" id="top">
     <div class="bk-orb bk-orb-one"></div><div class="bk-orb bk-orb-two"></div>
